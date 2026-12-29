@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shenzi Cottage | Diani Beach, Kenya</title>
-<meta name="description" content="A private 3-bedroom beach cottage in the gardens of Safari Beach Hotel, Diani. Available from 29 December.">
+<meta name="description" content="A private 3-bedroom beach cottage in the gardens of Safari Beach Hotel, Diani. Available from 1 January.">
 <meta property="og:title" content="Shenzi Cottage, Diani">
-<meta property="og:description" content="A private 3-bedroom beach cottage in the gardens of Safari Beach Hotel, Diani. Available from 29 December.">
+<meta property="og:description" content="A private 3-bedroom beach cottage in the gardens of Safari Beach Hotel, Diani. Available from 1 January.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.shenzicottages.com/">
 <meta property="og:image" content="https://www.shenzicottages.com/share.jpg">
@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8893
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
 <a href="#book" style="display: inline-block; background: #a46447; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px 30px; border-radius: 6px; text-decoration: none">Check your dates</a>
-<p style="margin: 0; font-weight: 500">Available from 29 December</p>
+<p style="margin: 0; font-weight: 500">Available from 1 January</p>
 </div>
 </div>
 </div>
@@ -118,9 +118,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8893
 <div style="background: #ffffff; color: #3a2a23; border-radius: 8px; padding: clamp(20px, 3vw, 34px); display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px">
 <label for="checkin" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Check in
-<input id="checkin" type="date" min="2026-12-29" max="2027-01-31" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #4c362d; border-radius: 6px; font: inherit; font-weight: 400; color: #4c362d; background: #ffffff"></label>
+<input id="checkin" type="date" min="2027-01-01" max="2027-01-31" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #4c362d; border-radius: 6px; font: inherit; font-weight: 400; color: #4c362d; background: #ffffff"></label>
 <label for="checkout" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Check out
-<input id="checkout" type="date" min="2026-12-30" max="2027-02-01" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #4c362d; border-radius: 6px; font: inherit; font-weight: 400; color: #4c362d; background: #ffffff"></label>
+<input id="checkout" type="date" min="2027-01-02" max="2027-02-01" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #4c362d; border-radius: 6px; font: inherit; font-weight: 400; color: #4c362d; background: #ffffff"></label>
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span style="font-weight: 600">Guests</span>
@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8893
 </div>
 </div>
 <div id="bad" hidden>
-<p role="status" style="margin: 0; border-top: 1.5px solid #4c362d; padding-top: 16px; font-weight: 600">Choose dates between 29 December and 31 January, with check-out after check-in.</p>
+<p role="status" style="margin: 0; border-top: 1.5px solid #4c362d; padding-top: 16px; font-weight: 600">Choose dates between 1 January and 31 January, with check-out after check-in.</p>
 </div>
 </div>
 </div>
@@ -180,7 +180,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8893
 // To change prices, the number or the season, edit these lines (and the prices shown in the page text).
 const PRICES = { Kaskazi: 600 };
 const WHATSAPP = '254722344885';
-const OPENS = '2026-12-29', LAST_CHECKOUT = '2027-02-01';
+const OPENS = '2027-01-01', LAST_CHECKOUT = '2027-02-01';
 
 const $ = id => document.getElementById(id);
 const day = s => { const p = s.split('-').map(Number); return p.length === 3 ? Date.UTC(p[0], p[1] - 1, p[2]) / 864e5 : NaN; };
