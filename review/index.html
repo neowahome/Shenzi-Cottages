@@ -29,6 +29,7 @@ textarea{min-height:130px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #88937b;outline-offset:2px}
 .ok{display:flex;gap:12px;align-items:flex-start}.ok input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:#a46447}
 button{font:600 17px/1.3 Montserrat,system-ui,sans-serif;color:#fff;background:#a46447;border:0;border-radius:6px;padding:17px 24px;cursor:pointer}
+.opts{display:flex;flex-direction:column}.opts label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.opts input[type=radio]{width:22px;height:22px;margin:0;flex:none;accent-color:#a46447}
 .note{font-size:14.5px}.err{font-weight:600;color:#8a2f1b}
 [hidden]{display:none}
 </style>
@@ -43,6 +44,7 @@ button{font:600 17px/1.3 Montserrat,system-ui,sans-serif;color:#fff;background:#
 <fieldset><legend>Your rating</legend><div class="stars"><input type="radio" name="r" id="r5" value="5"><label for="r5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.400-.8z"/></svg></label><input type="radio" name="r" id="r4" value="4"><label for="r4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.400-.8z"/></svg></label><input type="radio" name="r" id="r3" value="3"><label for="r3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.400-.8z"/></svg></label><input type="radio" name="r" id="r2" value="2"><label for="r2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.400-.8z"/></svg></label><input type="radio" name="r" id="r1" value="1"><label for="r1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.500l6.400-.8z"/></svg></label></div></fieldset>
 <div><label class="lab" for="t">Your review</label><textarea id="t" maxlength="1200"></textarea></div>
 <div><label class="lab" for="n">Your first name</label><input id="n" type="text" autocomplete="given-name" maxlength="40"></div>
+<fieldset><legend>How did you find out about Shenzi Cottage?</legend><div class="opts"><label><input type="radio" name="h" value="Word of mouth"><span>Word of mouth</span></label><label><input type="radio" name="h" value="Website"><span>Website</span></label><label><input type="radio" name="h" value="Social media"><span>Social media</span></label><label><input type="radio" name="h" value="Other"><span>Other</span></label></div><input id="o" type="text" maxlength="80" aria-label="Where did you find out about us?" placeholder="Please tell us where" hidden></fieldset>
 <label class="ok"><input id="c" type="checkbox"><span>You can share my review and first name on your website and Instagram.</span></label>
 <p class="err" id="e" role="alert" hidden></p>
 <button type="submit">Send on WhatsApp</button>
@@ -53,15 +55,19 @@ button{font:600 17px/1.3 Montserrat,system-ui,sans-serif;color:#fff;background:#
 // Reviews go to this WhatsApp number.
 const WHATSAPP = '254722344885';
 const $ = id => document.getElementById(id);
-$('f').oninput = () => { $('e').hidden = true; };
+$('f').oninput = ev => {
+  $('e').hidden = true;
+  if (ev.target.name === 'h') { $('o').hidden = ev.target.value !== 'Other'; if (!$('o').hidden) $('o').focus(); }
+};
 $('f').onsubmit = ev => {
   ev.preventDefault();
   const r = document.querySelector('[name=r]:checked'), t = $('t').value.trim(), n = $('n').value.trim();
   const e = !r ? 'Please tap a star to rate your stay.' : !t ? 'Please write a few words about your stay.' : '';
   $('e').textContent = e; $('e').hidden = !e;
   if (e) return;
-  const k = +r.value;
-  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Shenzi Cottage review\n' + '\u2605'.repeat(k) + '\u2606'.repeat(5 - k) + ' (' + k + ' out of 5)\n\n' + t + '\n\n' + (n ? 'From ' + n + '\n' : '') + ($('c').checked ? 'You can share this review.' : 'Please keep this review private.'));
+  const k = +r.value, h = document.querySelector('[name=h]:checked'), o = $('o').value.trim();
+  const found = h ? 'Found us through: ' + h.value + (h.value === 'Other' && o ? ' (' + o + ')' : '') + '\n' : '';
+  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Shenzi Cottage review\n' + '\u2605'.repeat(k) + '\u2606'.repeat(5 - k) + ' (' + k + ' out of 5)\n\n' + t + '\n\n' + (n ? 'From ' + n + '\n' : '') + found + ($('c').checked ? 'You can share this review.' : 'Please keep this review private.'));
 };
 </script>
 </body>
